@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Tarefas</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Tarefas :D</div>
+  <div class="header-right">
+    <span id="usuario"></span>
+    <button onclick="toggleTheme()">🌙</button>
+    <button onclick="logout()">Sair</button>
+  </div>
+</header>
+
+<main class="app">
+
+  <section class="card">
+    <h3>Nova Tarefa</h3>
+    <input type="text" id="nome" placeholder="Digite uma tarefa...">
+    <select id="categoria">
+      <option>Estudo</option>
+      <option>Trabalho</option>
+      <option>Pessoal</option>
+    </select>
+    <button onclick="adicionar()">Adicionar</button>
+  </section>
+
+  <section class="card">
+    <h3>Filtros</h3>
+    <input type="text" id="busca" placeholder="Buscar..." oninput="filtrar()">
+    <select id="filtroCategoria" onchange="filtrar()">
+      <option value="">Todas</option>
+      <option value="Estudo">Estudo</option>
+      <option value="Trabalho">Trabalho</option>
+      <option value="Pessoal">Pessoal</option>
+    </select>
+  </section>
+
+  <section class="card">
+    <h3 id="contador"></h3>
+    <ul id="lista"></ul>
+  </section>
+
+  <section class="card">
+    <h3>Dashboard</h3>
+    <canvas id="grafico"></canvas>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
